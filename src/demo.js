@@ -1,5 +1,5 @@
-// Live database demo login. Set this to the deployed API URL before hosting.
-window.CREDEXA_API_URL = window.CREDEXA_API_URL || 'http://localhost:4000';
+// Credexa API is deployed as a Supabase Edge Function; no always-on server is required.
+window.CREDEXA_API_URL = window.CREDEXA_API_URL || 'https://uzuklnjltikmjqlbkavn.supabase.co/functions/v1/credexa-api';
 (() => {
   const button = document.getElementById('demoLaunch');
   if (!button) return;
@@ -22,14 +22,14 @@ window.CREDEXA_API_URL = window.CREDEXA_API_URL || 'http://localhost:4000';
         result.textContent = 'Connecting to the Credexa database…';
         try {
           const base = window.CREDEXA_API_URL.replace(/\/$/, '');
-          const login = await fetch(base + '/api/demo/login', {
+          const login = await fetch(base + '/demo-login', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ role })
           });
           const auth = await login.json();
           if (!login.ok) throw new Error(auth.error || 'Demo login failed.');
           sessionStorage.setItem('credexa_demo_session', JSON.stringify(auth.session));
-          const response = await fetch(base + '/api/dashboard?role=' + role, {
+          const response = await fetch(base + '/dashboard?role=' + role, {
             headers: { Authorization: 'Bearer ' + auth.session.access_token }
           });
           const data = await response.json();
@@ -40,7 +40,7 @@ window.CREDEXA_API_URL = window.CREDEXA_API_URL || 'http://localhost:4000';
             '<br>Wallet ledger entries: ' + data.transactions.length +
             '<br><span class="hint">Authenticated session is active in this browser tab. Existing prototype controls remain simulated until individually wired to the API.</span>';
         } catch (error) {
-          result.textContent = error.message + ' Configure Supabase, run the SQL migration and seed script, then start the API.';
+          result.textContent = error.message + ' Check that the Supabase demo accounts and Edge Function secrets are configured.';
         }
       });
     }
