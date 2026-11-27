@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: credexa-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: DEMO_BORROWER_EMAIL
+        sync: false
+      - key: DEMO_BORROWER_PASSWORD
+        sync: false
+      - key: DEMO_FINANCIER_EMAIL
+        sync: false
+      - key: DEMO_FINANCIER_PASSWORD
+        sync: false
