@@ -30,6 +30,9 @@ for (const account of accounts) {
   console.log(`Seeded ${account.role}: ${account.email}`);
 }
 const { data: borrower } = await supabaseAdmin.from('profiles').select('id').eq('role','borrower').eq('demo_account',true).single();
+const { data: financier } = await supabaseAdmin.from('profiles').select('id').eq('role','financier').eq('demo_account',true).single();
+const { count: credits } = await supabaseAdmin.from('wallet_transactions').select('*', { count: 'exact', head: true }).eq('user_id', financier.id).eq('transaction_type','demo_credit');
+if (!credits) { const { error } = await supabaseAdmin.from('wallet_transactions').insert({ user_id: financier.id, transaction_type: 'demo_credit', amount_paise: 12500000, description: 'Initial demo wallet credit (₹1,25,000)', demo_record: true }); if (error) throw error; }
 const { data: business } = await supabaseAdmin.from('businesses').select('id').eq('owner_id', borrower.id).single();
 const { count } = await supabaseAdmin.from('invoices').select('*', { count: 'exact', head: true }).eq('seller_business_id', business.id);
 if (!count) {
