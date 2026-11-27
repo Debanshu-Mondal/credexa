@@ -64,3 +64,8 @@ Rating bands: AAA 95–100; AA 88–94; A 80–87; BBB+ 65–79; BBB below 65. H
 6. Record recoveries, costs, investor allocation and complaints/audit history.
 
 Avoid a generic “clawback” switch. Enforceable recourse must be transaction-specific and disclosed before financing.
+
+## Supabase database + live demo setup
+The repository now includes an Express API, Supabase schema migration and demo-account seed script. Follow [server/README.md](server/README.md) and run [the SQL migration](supabase/migrations/202611270001_credexa_schema.sql) in your Supabase project. Configure the API URL in `src/demo.js` for deployment. The **Try live database demo** button signs into a seeded borrower or financier account and fetches database-backed records. It reports the authenticated database records; the legacy prototype's other controls are still session-only simulations and are not yet all connected to persistence.
+
+Do not commit `server/.env`. Keep the Supabase service-role key on the server only.
