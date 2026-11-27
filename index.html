@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#0b1220"/>
+<title>Credexa — Invoice-backed finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles.css"/>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>credexa<small>INVOICE FINANCE</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav id="nav"></nav>
+    <div class="sidebar-bottom"><div class="network-pill"><i></i><span><b>Polygon PoS</b><small>Test environment</small></span></div><div class="profile"><div class="avatar">DM</div><div><b>Demo Account</b><small id="roleLabel">Borrower workspace</small></div><span class="dots">···</span></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">MONDAY, 27 NOVEMBER 2026</div><h1 id="pageTitle">Borrower overview</h1></div><div class="top-actions"><div class="role-switch"><button data-role="borrower" class="active">Borrower</button><button data-role="financier">Financier</button></div><button class="icon-btn" title="Notifications">♧<span class="notification-dot"></span></button><div class="avatar top-avatar">DM</div></div></header>
+    <section id="content"></section>
+    <footer>Credexa prototype · Demo data only · Not a lending, investment or custody service</footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<dialog id="modal"><form method="dialog" class="modal-card"><button class="modal-close" aria-label="Close">×</button><div id="modalBody"></div></form></dialog>
+<script src="src/app.js"></script>
+</body></html>
