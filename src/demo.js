@@ -1,5 +1,7 @@
 // Credexa API is deployed as a Supabase Edge Function; no always-on server is required.
 window.CREDEXA_API_URL = window.CREDEXA_API_URL || 'https://uzuklnjltikmjqlbkavn.supabase.co/functions/v1/credexa-api';
+// Supabase publishable/anon key is public client configuration, never a service-role secret.
+window.CREDEXA_SUPABASE_ANON_KEY = window.CREDEXA_SUPABASE_ANON_KEY || 'sb_publishable_nA0gQtbMwWFsaUe1zEy-4w__13PWugK';
 (() => {
   const button = document.getElementById('demoLaunch');
   if (!button) return;
@@ -23,14 +25,14 @@ window.CREDEXA_API_URL = window.CREDEXA_API_URL || 'https://uzuklnjltikmjqlbkavn
         try {
           const base = window.CREDEXA_API_URL.replace(/\/$/, '');
           const login = await fetch(base + '/demo-login', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': window.CREDEXA_SUPABASE_ANON_KEY },
             body: JSON.stringify({ role })
           });
           const auth = await login.json();
           if (!login.ok) throw new Error(auth.error || 'Demo login failed.');
           sessionStorage.setItem('credexa_demo_session', JSON.stringify(auth.session));
           const response = await fetch(base + '/dashboard?role=' + role, {
-            headers: { Authorization: 'Bearer ' + auth.session.access_token }
+            headers: { Authorization: 'Bearer ' + auth.session.access_token, 'apikey': window.CREDEXA_SUPABASE_ANON_KEY }
           });
           const data = await response.json();
           if (!response.ok) throw new Error(data.error || 'Could not load demo data.');
