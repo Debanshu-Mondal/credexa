@@ -1,0 +1,8 @@
+{
+  "name": "credexa-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node --watch src/index.js", "start": "node src/index.js", "seed:demo": "node scripts/seed-demo.js" },
+  "dependencies": { "@supabase/supabase-js": "^2.57.0", "cors": "^2.8.5", "dotenv": "^16.4.7", "express": "^4.21.2", "helmet": "^8.0.0", "morgan": "^1.10.0" }
+}
