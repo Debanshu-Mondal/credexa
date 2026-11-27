@@ -24,15 +24,15 @@ window.CREDEXA_SUPABASE_ANON_KEY = window.CREDEXA_SUPABASE_ANON_KEY || 'sb_publi
         result.textContent = 'Connecting to the Credexa database…';
         try {
           const base = window.CREDEXA_API_URL.replace(/\/$/, '');
-          const login = await fetch(base + '/demo-login', {
-            method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': window.CREDEXA_SUPABASE_ANON_KEY },
+          const login = await fetch(base + '/api/demo/login', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ role })
           });
           const auth = await login.json();
           if (!login.ok) throw new Error(auth.error || 'Demo login failed.');
           sessionStorage.setItem('credexa_demo_session', JSON.stringify(auth.session));
-          const response = await fetch(base + '/dashboard?role=' + role, {
-            headers: { Authorization: 'Bearer ' + auth.session.access_token, 'apikey': window.CREDEXA_SUPABASE_ANON_KEY }
+          const response = await fetch(base + '/api/dashboard?role=' + role, {
+            headers: { Authorization: 'Bearer ' + auth.session.access_token }
           });
           const data = await response.json();
           if (!response.ok) throw new Error(data.error || 'Could not load demo data.');
